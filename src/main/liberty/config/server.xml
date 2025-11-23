@@ -39,4 +39,18 @@
 
     <!-- Default SSL configuration enables trust for default certificates from the Java runtime -->
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
+
+    <dataSource id="MyDS" jndiName="jdbc/myDS">
+        <jdbcDriver libraryRef="MySqlLib"/>
+        <properties
+                databaseName="${DB_NAME}"
+                serverName="${DB_HOST}"
+                portNumber="${DB_PORT}"
+                user="${DB_USER}"
+                password="${DB_PASS}" />
+    </dataSource>
+
+    <library id="MySqlLib">
+        <file name="/opt/mysql/mysql-connector-j-9.0.0.jar"/>
+    </library>
 </server>

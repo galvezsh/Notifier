@@ -1,4 +1,4 @@
-package com.galvezsh.rest.infrastructure.adapters.in.dto;
+package com.galvezsh.rest.infrastructure.adapters.in.rest.dto;
 
 import com.galvezsh.rest.domain.model.ReminderStatus;
 import lombok.Builder;
@@ -12,6 +12,6 @@ public record ReminderResponse(
         String description,
         LocalDateTime dueDate,
         LocalDateTime createdAt,
-        LocalDateTime updatedAt,
+        LocalDateTime modifiedAt,
         ReminderStatus status
 ) {}

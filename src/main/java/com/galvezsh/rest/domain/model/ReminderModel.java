@@ -3,12 +3,14 @@ package com.galvezsh.rest.domain.model;
 import com.galvezsh.rest.domain.valueObjects.ReminderDescription;
 import com.galvezsh.rest.domain.valueObjects.ReminderDueDate;
 import com.galvezsh.rest.domain.valueObjects.ReminderTitle;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 
 @Data
+@AllArgsConstructor
 @Getter
 public class ReminderModel {
 
@@ -17,7 +19,7 @@ public class ReminderModel {
     private ReminderDescription description;
     private ReminderDueDate dueDate;
     private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    private LocalDateTime modifiedAt;
     private ReminderStatus status;
 
     public ReminderModel( ReminderTitle title, ReminderDescription description, ReminderDueDate dueDate ) {

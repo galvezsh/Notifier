@@ -1,4 +1,4 @@
-package com.galvezsh.rest.infrastructure.adapters.in.dto;
+package com.galvezsh.rest.infrastructure.adapters.in.rest.dto;
 
 import java.time.LocalDateTime;
 

@@ -1,12 +1,12 @@
-package com.galvezsh.rest.infrastructure.adapters.in;
+package com.galvezsh.rest.infrastructure.adapters.in.rest;
 
 import com.galvezsh.rest.application.ports.in.ReminderUseCases;
 import com.galvezsh.rest.domain.model.ReminderModel;
 import com.galvezsh.rest.domain.model.ReminderStatus;
-import com.galvezsh.rest.infrastructure.adapters.in.dto.CreateReminderRequest;
-import com.galvezsh.rest.infrastructure.adapters.in.dto.PatchReminderRequest;
-import com.galvezsh.rest.infrastructure.adapters.in.dto.ReminderResponse;
-import com.galvezsh.rest.infrastructure.adapters.in.dto.UpdateReminderRequest;
+import com.galvezsh.rest.infrastructure.adapters.in.rest.dto.CreateReminderRequest;
+import com.galvezsh.rest.infrastructure.adapters.in.rest.dto.PatchReminderRequest;
+import com.galvezsh.rest.infrastructure.adapters.in.rest.dto.ReminderResponse;
+import com.galvezsh.rest.infrastructure.adapters.in.rest.dto.UpdateReminderRequest;
 import com.galvezsh.rest.infrastructure.mappers.ReminderMapper;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -64,7 +64,7 @@ public class ReminderController {
     public Response getById(
             @PathParam("id") Long id
     ) {
-        Optional<ReminderModel> reminderOpt = reminderUseCases.getReminderById( id );
+        Optional<ReminderModel> reminderOpt = reminderUseCases.getOne( id );
 
         if ( reminderOpt.isEmpty() ) {
             return Response.status( Response.Status.NOT_FOUND ).build();
@@ -90,7 +90,7 @@ public class ReminderController {
         // Map the Request to Model
         ReminderModel reminderModel = ReminderMapper.toDomain( request );
 
-        ReminderModel created = reminderUseCases.createReminder( reminderModel );
+        ReminderModel created = reminderUseCases.save( reminderModel );
 
         // Remap again
         ReminderResponse response = ReminderMapper.toResponse( created );
@@ -121,7 +121,7 @@ public class ReminderController {
         reminderModel.setId( id ); // Set the ID into the model
 
         // Check the model in the db
-        Optional<ReminderModel> updated = reminderUseCases.updateReminder( reminderModel );
+        Optional<ReminderModel> updated = reminderUseCases.update( reminderModel );
 
         if ( updated.isEmpty() )
             return Response.status( Response.Status.NOT_FOUND ).build();
@@ -151,7 +151,7 @@ public class ReminderController {
     ) {
 
         // Check the reminder in the db
-        Optional<ReminderModel> updated = reminderUseCases.patchReminder( id, request.status() );
+        Optional<ReminderModel> updated = reminderUseCases.patch( id, request.status() );
 
         if ( updated.isEmpty() )
             return Response.status( Response.Status.NOT_FOUND ).build();
@@ -173,7 +173,7 @@ public class ReminderController {
             @PathParam("id") Long id
     ) {
         // If deleted
-        if ( reminderUseCases.deleteReminder( id ) )
+        if ( reminderUseCases.delete( id ) )
             return Response.noContent().build();
         else
             return Response.status( Response.Status.NOT_FOUND ).build();

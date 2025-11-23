@@ -6,78 +6,58 @@ import com.galvezsh.rest.domain.model.ReminderModel;
 import com.galvezsh.rest.domain.model.ReminderStatus;
 import jakarta.inject.Inject;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public class ReminderService implements ReminderUseCases {
 
-    private ReminderRepositoryPort reminderRepositoryPort;
+    private final ReminderRepositoryPort reminderRepositoryPort;
 
     @Inject
     public ReminderService( ReminderRepositoryPort reminderRepositoryPort ) {
         this.reminderRepositoryPort = reminderRepositoryPort;
     }
 
-    /**
-     * @return
-     */
     @Override
     public List<ReminderModel> getAll() {
-        return List.of();
+        return reminderRepositoryPort.getAll();
     }
 
-    /**
-     * @param status
-     * @return
-     */
     @Override
     public List<ReminderModel> getAllByStatus( ReminderStatus status ) {
-        return List.of();
+        return reminderRepositoryPort.getAllWithParameters( status );
     }
 
-    /**
-     * @param id
-     * @return
-     */
     @Override
-    public Optional<ReminderModel> getReminderById( Long id ) {
-        return Optional.empty();
+    public Optional<ReminderModel> getOne( Long id ) {
+        return reminderRepositoryPort.getOne( id );
     }
 
-    /**
-     * @param request
-     * @return
-     */
     @Override
-    public ReminderModel createReminder( ReminderModel request ) {
-        return null;
+    public ReminderModel save( ReminderModel request ) {
+
+        request.setCreatedAt( LocalDateTime.now() );
+        request.setModifiedAt( LocalDateTime.now() );
+
+        return reminderRepositoryPort.save( request );
     }
 
-    /**
-     * @param request
-     * @return
-     */
     @Override
-    public Optional<ReminderModel> updateReminder( ReminderModel request ) {
-        return Optional.empty();
+    public Optional<ReminderModel> update( ReminderModel request ) {
+
+        request.setModifiedAt( LocalDateTime.now() );
+
+        return reminderRepositoryPort.update( request );
     }
 
-    /**
-     * @param id
-     * @param status
-     * @return
-     */
     @Override
-    public Optional<ReminderModel> patchReminder( Long id, ReminderStatus status ) {
-        return Optional.empty();
+    public Optional<ReminderModel> patch( Long id, ReminderStatus status ) {
+        return reminderRepositoryPort.patch( id, status );
     }
 
-    /**
-     * @param id
-     * @return
-     */
     @Override
-    public boolean deleteReminder( Long id ) {
-        return false;
+    public boolean delete(Long id ) {
+        return reminderRepositoryPort.delete( id );
     }
 }
