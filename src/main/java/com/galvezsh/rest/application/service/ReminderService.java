@@ -4,20 +4,18 @@ import com.galvezsh.rest.application.ports.in.ReminderUseCases;
 import com.galvezsh.rest.application.ports.out.ReminderRepositoryPort;
 import com.galvezsh.rest.domain.model.ReminderModel;
 import com.galvezsh.rest.domain.model.ReminderStatus;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class ReminderService implements ReminderUseCases {
 
-    private final ReminderRepositoryPort reminderRepositoryPort;
-
     @Inject
-    public ReminderService( ReminderRepositoryPort reminderRepositoryPort ) {
-        this.reminderRepositoryPort = reminderRepositoryPort;
-    }
+    private ReminderRepositoryPort reminderRepositoryPort;
 
     @Override
     public List<ReminderModel> getAll() {
@@ -36,7 +34,6 @@ public class ReminderService implements ReminderUseCases {
 
     @Override
     public ReminderModel save( ReminderModel request ) {
-
         request.setCreatedAt( LocalDateTime.now() );
         request.setModifiedAt( LocalDateTime.now() );
 

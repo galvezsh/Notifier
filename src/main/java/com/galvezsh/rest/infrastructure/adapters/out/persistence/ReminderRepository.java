@@ -5,7 +5,7 @@ import com.galvezsh.rest.domain.model.ReminderModel;
 import com.galvezsh.rest.domain.model.ReminderStatus;
 import com.galvezsh.rest.infrastructure.adapters.out.persistence.entity.ReminderEntity;
 import com.galvezsh.rest.infrastructure.mappers.ReminderMapper;
-import jakarta.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -14,16 +14,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class ReminderRepository implements ReminderRepositoryPort {
 
     // Must be the same as persistence.xml -> persistence-unit name="notifierJpa"
     @PersistenceContext( unitName = "notifierJpa")
     private EntityManager entityManager;
-
-//    @Inject (Not needed)
-//    public ReminderRepository( EntityManager entityManager ) {
-//        this.entityManager = entityManager;
-//    }
 
     @Override
     public List<ReminderModel> getAll() {

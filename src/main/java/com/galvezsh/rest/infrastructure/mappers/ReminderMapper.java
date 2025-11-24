@@ -53,7 +53,7 @@ public class ReminderMapper {
         return new ReminderEntity(
                 model.getId(),
                 model.getTitle().value(),
-                model.getDescription().value(),
+                model.getDescription() != null ? model.getDescription().value() : null,
                 model.getDueDate().value(),
                 model.getCreatedAt(),
                 model.getModifiedAt(),

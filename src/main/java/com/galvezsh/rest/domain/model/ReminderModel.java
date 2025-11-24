@@ -26,8 +26,6 @@ public class ReminderModel {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
-
-        checkDueDate();
     }
 
     public ReminderModel( ReminderTitle title, ReminderDescription description, ReminderDueDate dueDate, ReminderStatus status ) {
@@ -35,13 +33,11 @@ public class ReminderModel {
         this.description = description;
         this.dueDate = dueDate;
         this.status = status;
-
-        checkDueDate();
     }
 
-    // If the dueDate is before at the created time, an exception will be trowed
-    private void checkDueDate() {
-        if ( dueDate.value().isBefore( createdAt ) )
-            throw new IllegalArgumentException("Due date cannot be before creation date");
-    }
+//    // If the dueDate is before at the created time, an exception will be trowed
+//    public void checkDueDate() {
+//        if ( dueDate.value().isBefore( createdAt ) )
+//            throw new IllegalArgumentException("Due date cannot be before creation date");
+//    }
 }
