@@ -1,7 +1,5 @@
 package com.galvezsh.rest.domain.valueObjects;
 
-import java.util.Objects;
-
 public record ReminderDescription( String value ) {
 
     public ReminderDescription {
