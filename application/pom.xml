@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent metadata -->
+    <parent>
+        <groupId>com.galvezsh</groupId>
+        <artifactId>notifier-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- Module metadata -->
+    <artifactId>notifier-application</artifactId>
+    <name>Notifier Application</name>
+    <description>Application layer - Use cases and ports</description>
+    <packaging>jar</packaging>
+    
+    <dependencies>
+
+        <!-- Depends on domain -->
+        <dependency>
+            <groupId>com.galvezsh</groupId>
+            <artifactId>notifier-domain</artifactId>
+        </dependency>
+
+        <!-- Jakarta EE for CDI -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+
+        <!-- Mockito -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+        </dependency>
+        
+    </dependencies>
+</project>

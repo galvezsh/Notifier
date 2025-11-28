@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="notifierJpa" transaction-type="JTA">
+
+        <!-- DataSource JNDI configured in server.xml -->
+        <jta-data-source>jdbc/myDS</jta-data-source>
+
+        <!-- Explicit list of entities (REQUIRED for multi-module) -->
+        <class>com.galvezsh.notifier.adapters.out.persistence.entity.ReminderEntity</class>
+
+        <!-- Auto-discovery disabled in multi-module (doesn't work across modules) -->
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- ========================================== -->
+            <!-- CONFIGURATION OF ECLIPSELINK (MySQL)       -->
+            <!-- ========================================== -->
+
+            <!-- Target database -->
+            <property name="eclipselink.target-database" value="MySQL"/>
+
+            <!-- Logging level -->
+            <property name="eclipselink.logging.level" value="FINE"/>
+            <!-- Levels: OFF, SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST, ALL -->
+
+            <!-- Logging SQL -->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+
+            <!-- Schema generation -->
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <!-- Options:
+                 - none: no generates anything (production)
+                 - create-tables: only creates new tables
+                 - create-or-extend-tables: creates or extends (development)
+                 - drop-and-create-tables: drops and recreates (testing)
+            -->
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <!-- Options: database, sql-script, both -->
+
+            <!-- Cache optimizations -->
+            <property name="eclipselink.cache.shared.default" value="true"/>
+            <property name="eclipselink.cache.type.default" value="SoftWeak"/>
+            <property name="eclipselink.cache.size.default" value="500"/>
+
+            <!-- Weaving (improves performance at runtime) -->
+            <property name="eclipselink.weaving" value="static"/>
+            <!-- Options: static, dynamic, false -->
+
+            <!-- Schema validation (useful in development) -->
+            <property name="eclipselink.validate-existence" value="true"/>
+
+            <!-- IMPORTANT for MySQL: Timezone configuration -->
+            <property name="eclipselink.jdbc.property.serverTimezone" value="UTC"/>
+
+            <!-- Character encoding configuration for MySQL -->
+            <property name="eclipselink.jdbc.property.useUnicode" value="true"/>
+            <property name="eclipselink.jdbc.property.characterEncoding" value="UTF-8"/>
+
+            <!-- OPTIONAL: For debugging -->
+            <!-- <property name="eclipselink.logging.timestamp" value="true"/> -->
+            <!-- <property name="eclipselink.logging.thread" value="true"/> -->
+            <!-- <property name="eclipselink.logging.session" value="true"/> -->
+
+            <!-- PRODUCTION: Uncomment these properties and adjust the previous ones -->
+            <!--
+            <property name="eclipselink.logging.level" value="WARNING"/>
+            <property name="eclipselink.logging.level.sql" value="WARNING"/>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <property name="eclipselink.cache.size.default" value="1000"/>
+            -->
+        </properties>
+
+    </persistence-unit>
+
+</persistence>

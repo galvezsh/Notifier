@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent metadata -->
+    <parent>
+        <groupId>com.galvezsh</groupId>
+        <artifactId>notifier-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- Module metadata -->
+    <artifactId>notifier-infrastructure</artifactId>
+    <name>Notifier Infrastructure</name>
+    <description>Infrastructure layer - Adapters and external dependencies</description>
+    <packaging>jar</packaging>
+
+    <dependencies>
+
+        <!-- Depends on domain and application -->
+        <dependency>
+            <groupId>com.galvezsh</groupId>
+            <artifactId>notifier-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.galvezsh</groupId>
+            <artifactId>notifier-application</artifactId>
+        </dependency>
+
+        <!-- Jakarta EE completo -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+        </dependency>
+
+        <!-- MicroProfile -->
+        <dependency>
+            <groupId>org.eclipse.microprofile</groupId>
+            <artifactId>microprofile</artifactId>
+            <type>pom</type>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+
+    </dependencies>
+</project>
